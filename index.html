@@ -26,8 +26,8 @@
     
     <style>
         :root {
-            --brand-blue: #1D5BD8;
-            --brand-blue-hover: #1648B0;
+            --brand-blue: #1d50a9;
+            --brand-blue-hover: #163e85;
             --brand-dark: #0F172A;
             --bg-page: #F8FAFC;
             --bg-card: #FFFFFF;
@@ -36,7 +36,7 @@
             --text-main: #334155;
             --radius-main: 14px;
             --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 12px 24px rgba(29, 91, 216, 0.1);
+            --shadow-hover: 0 12px 24px rgba(29, 80, 169, 0.1);
             --transition: all 0.2s ease;
         }
 
@@ -141,12 +141,12 @@
             display: none;
         }
 
-        /* Top Blue Utility Bar */
+        /* Slim Top Blue Utility Bar */
         .top-bar {
             background: var(--brand-blue);
             color: #FFFFFF;
             text-align: center;
-            padding: 14px 24px;
+            padding: 8px 24px;
             font-size: 15px;
             font-weight: 500;
             display: flex;
@@ -345,7 +345,7 @@
         </div>
     </div>
 
-    <!-- Top Utility Bar -->
+    <!-- Slim Top Utility Bar -->
     <div class="top-bar">
         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         <a href="mailto:contact@dashdigital.ca">contact@dashdigital.ca</a>
@@ -374,44 +374,44 @@
             <!-- Asset 1: Logo -->
             <div class="asset-card">
                 <div class="preview-wrapper">
-                    <img src="glowside.jpg" alt="Logo Preview">
+                    <img src="glowside.png" alt="Logo Preview">
                 </div>
                 <div class="asset-body">
                     <h3 class="asset-title">Logo</h3>
-                    <a href="glowside.jpg" download class="btn-download">Download</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1qXBqDg5zUoZOpqLd4j-fDWy8eWjA4I4N" target="_blank" class="btn-download">Download</a>
                 </div>
             </div>
 
             <!-- Asset 2: Transparent Logo -->
             <div class="asset-card">
                 <div class="preview-wrapper">
-                    <img src="glowsidetransparent.jpg" alt="Transparent Logo Preview">
+                    <img src="glowsidetransparent.png" alt="Transparent Logo Preview">
                 </div>
                 <div class="asset-body">
                     <h3 class="asset-title">Transparent Logo</h3>
-                    <a href="glowsidetransparent.jpg" download class="btn-download">Download</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1yClXf9czg79M_zDm41GwQRrpQF5jx1YX" target="_blank" class="btn-download">Download</a>
                 </div>
             </div>
 
             <!-- Asset 3: White Logo -->
             <div class="asset-card">
                 <div class="preview-wrapper">
-                    <img src="glowsidewhite.jpg" alt="White Logo Preview">
+                    <img src="glowsidewhite.png" alt="White Logo Preview">
                 </div>
                 <div class="asset-body">
                     <h3 class="asset-title">White Logo</h3>
-                    <a href="glowsidewhite.jpg" download class="btn-download">Download</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1Rs1IyW0N8iRo_l14oODONJ_HTv5mt-NH" target="_blank" class="btn-download">Download</a>
                 </div>
             </div>
 
             <!-- Asset 4: Black Logo -->
             <div class="asset-card">
                 <div class="preview-wrapper">
-                    <img src="glowsideblack.jpg" alt="Black Logo Preview">
+                    <img src="glowsideblack.png" alt="Black Logo Preview">
                 </div>
                 <div class="asset-body">
                     <h3 class="asset-title">Black Logo</h3>
-                    <a href="glowsideblack.jpg" download class="btn-download">Download</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1yClXf9czg79M_zDm41GwQRrpQF5jx1YX" target="_blank" class="btn-download">Download</a>
                 </div>
             </div>
         </div>
@@ -431,6 +431,7 @@
             if (accessKeyInput.value.trim() === PORTAL_KEY) {
                 errorMsg.style.display = 'none';
                 loginScreen.classList.add('hidden');
+                window.scrollTo({ top: 0 });
             } else {
                 errorMsg.style.display = 'block';
                 accessKeyInput.value = '';
@@ -442,6 +443,7 @@
             accessKeyInput.value = '';
             errorMsg.style.display = 'none';
             loginScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0 });
         });
     </script>
 </body>

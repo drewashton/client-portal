@@ -15,8 +15,9 @@
 
     <title>Client Deliverables Portal | Dash Digital</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="ddlogo.png">
+    <!-- Fixed Favicon (Square Proportions) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d50a9'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='16'>D</text></svg>">
+    <link rel="alternate icon" type="image/png" href="ddlogo.png">
     <link rel="apple-touch-icon" href="ddlogo.png">
 
     <!-- Fonts -->
@@ -90,6 +91,7 @@
         .login-logo {
             height: 34px;
             width: auto;
+            object-fit: contain;
             margin-bottom: 24px;
         }
 
@@ -113,7 +115,7 @@
             background: var(--bg-page);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-main);
-            font-size: 16px; /* 16px prevents iOS Safari auto-zoom on focus */
+            font-size: 16px;
             color: var(--brand-dark);
             outline: none;
             margin-bottom: 16px;
@@ -147,6 +149,20 @@
             background: var(--brand-blue-hover);
         }
 
+        .home-link-login {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--brand-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .home-link-login:hover {
+            text-decoration: underline;
+        }
+
         .error-msg {
             color: #E11D48;
             font-size: 13px;
@@ -155,19 +171,18 @@
             display: none;
         }
 
-        /* Top Blue Utility Bar */
+        /* Slim Top Blue Utility Bar */
         .top-bar {
             background: var(--brand-blue);
             color: #FFFFFF;
             text-align: center;
-            padding: 10px 16px;
-            font-size: 14px;
+            padding: 8px 24px;
+            font-size: 15px;
             font-weight: 500;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            width: 100%;
+            gap: 10px;
         }
 
         .top-bar svg {
@@ -205,6 +220,7 @@
         .brand-logo {
             height: 28px;
             width: auto;
+            object-fit: contain;
         }
 
         .nav-divider {
@@ -220,7 +236,13 @@
             white-space: nowrap;
         }
 
-        .logout-btn {
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
             background: transparent;
             border: 1px solid var(--border-subtle);
             padding: 8px 16px;
@@ -228,19 +250,23 @@
             font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
+            text-decoration: none;
             cursor: pointer;
             transition: var(--transition);
             min-height: 38px;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .logout-btn:active, .logout-btn:hover {
+        .nav-btn:active, .nav-btn:hover {
             background: var(--brand-blue);
             color: #FFFFFF;
             border-color: var(--brand-blue);
         }
 
-        /* Hero Banner Section */
+        /* Brand Blue Client Section */
         .hero-banner {
             background: var(--brand-blue);
             padding: 32px 20px;
@@ -353,29 +379,33 @@
         /* Responsive Breakpoints */
         @media (max-width: 640px) {
             header {
-                padding: 14px 16px;
+                padding: 12px 14px;
             }
 
             .brand-logo {
-                height: 24px;
+                height: 22px;
             }
 
             .portal-name {
-                font-size: 13px;
+                font-size: 12px;
             }
 
-            .logout-btn {
-                padding: 6px 14px;
-                font-size: 12px;
-                min-height: 34px;
+            .nav-actions {
+                gap: 6px;
+            }
+
+            .nav-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+                min-height: 32px;
             }
 
             .hero-banner {
-                padding: 28px 16px;
+                padding: 24px 16px;
             }
 
             .client-title {
-                font-size: 26px;
+                font-size: 24px;
             }
 
             main {
@@ -393,7 +423,7 @@
             }
 
             .asset-body {
-                padding: 16px;
+                padding: 14px 16px;
             }
 
             .asset-title {
@@ -401,7 +431,7 @@
             }
 
             .btn-download {
-                padding: 8px 18px;
+                padding: 8px 16px;
                 font-size: 13px;
                 min-height: 38px;
             }
@@ -413,7 +443,9 @@
     <!-- Access Overlay -->
     <div id="login-screen">
         <div class="login-card">
-            <img src="ddlogo.png" alt="Dash Digital" class="login-logo">
+            <a href="https://dashdigital.ca" title="Dash Digital Homepage">
+                <img src="ddlogo.png" alt="Dash Digital" class="login-logo">
+            </a>
             <h1>Client Deliverables Portal</h1>
             <p>Enter your access key below to view your project assets.</p>
             <form id="login-form">
@@ -421,6 +453,7 @@
                 <div id="error-msg" class="error-msg">Invalid access key. Please try again.</div>
                 <button type="submit" class="btn-submit">Access Portal</button>
             </form>
+            <a href="https://dashdigital.ca" class="home-link-login">← Back to Main Website</a>
         </div>
     </div>
 
@@ -433,11 +466,16 @@
     <!-- Main Navigation Header -->
     <header>
         <div class="brand-container">
-            <img src="ddlogo.png" alt="Dash Digital" class="brand-logo">
+            <a href="https://dashdigital.ca" style="display: flex; align-items: center;">
+                <img src="ddlogo.png" alt="Dash Digital" class="brand-logo">
+            </a>
             <div class="nav-divider"></div>
             <span class="portal-name">Client Deliverables Portal</span>
         </div>
-        <button class="logout-btn" id="logout-btn">Log out</button>
+        <div class="nav-actions">
+            <a href="https://dashdigital.ca" class="nav-btn">Main Website</a>
+            <button class="nav-btn" id="logout-btn">Log out</button>
+        </div>
     </header>
 
     <!-- Brand Blue Hero Banner Section -->

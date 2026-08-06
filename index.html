@@ -216,7 +216,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            min-width: 0; /* Prevents flex box overflow on mobile */
+            min-width: 0;
         }
 
         .brand-logo {
@@ -242,14 +242,7 @@
             text-overflow: ellipsis;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .nav-btn {
+        .logout-btn {
             background: transparent;
             border: 1px solid var(--border-subtle);
             padding: 8px 16px;
@@ -257,17 +250,14 @@
             font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
-            text-decoration: none;
             cursor: pointer;
             transition: var(--transition);
             min-height: 38px;
             white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            flex-shrink: 0;
         }
 
-        .nav-btn:active, .nav-btn:hover {
+        .logout-btn:active, .logout-btn:hover {
             background: var(--brand-blue);
             color: #FFFFFF;
             border-color: var(--brand-blue);
@@ -398,20 +388,14 @@
                 height: 22px;
             }
 
-            /* Hide the extra divider and sub-title on narrow screens to prevent crowding */
-            .nav-divider, 
             .portal-name {
-                display: none;
+                font-size: 12px;
             }
 
-            .nav-actions {
-                gap: 6px;
-            }
-
-            .nav-btn {
-                padding: 6px 10px;
-                font-size: 11px;
-                min-height: 32px;
+            .logout-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+                min-height: 34px;
             }
 
             .hero-banner {
@@ -486,10 +470,7 @@
             <div class="nav-divider"></div>
             <span class="portal-name">Client Deliverables Portal</span>
         </div>
-        <div class="nav-actions">
-            <a href="https://dashdigital.ca" class="nav-btn">Main Website</a>
-            <button class="nav-btn" id="logout-btn">Log out</button>
-        </div>
+        <button class="logout-btn" id="logout-btn">Log out</button>
     </header>
 
     <!-- Brand Blue Hero Banner Section -->

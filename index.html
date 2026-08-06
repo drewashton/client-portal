@@ -209,24 +209,28 @@
             position: sticky;
             top: 0;
             z-index: 10;
+            gap: 16px;
         }
 
         .brand-container {
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0; /* Prevents flex box overflow on mobile */
         }
 
         .brand-logo {
             height: 28px;
             width: auto;
             object-fit: contain;
+            flex-shrink: 0;
         }
 
         .nav-divider {
             width: 1px;
             height: 20px;
             background: var(--border-subtle);
+            flex-shrink: 0;
         }
 
         .portal-name {
@@ -234,12 +238,15 @@
             font-weight: 600;
             color: var(--brand-dark);
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .nav-btn {
@@ -380,14 +387,21 @@
         @media (max-width: 640px) {
             header {
                 padding: 12px 14px;
+                gap: 10px;
+            }
+
+            .brand-container {
+                gap: 8px;
             }
 
             .brand-logo {
                 height: 22px;
             }
 
+            /* Hide the extra divider and sub-title on narrow screens to prevent crowding */
+            .nav-divider, 
             .portal-name {
-                font-size: 12px;
+                display: none;
             }
 
             .nav-actions {
